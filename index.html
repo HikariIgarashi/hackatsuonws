@@ -373,12 +373,115 @@
   .modal-btn.secondary { background: var(--bg); color: var(--text); }
   .modal-btn.cancel { background: none; color: var(--text-muted); }
 
-  /* 音声非対応の警告 */
-  .no-speech-warning {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: center;
-    line-height: 1.5;
+  /* ほやぼーやアバター */
+  .ai-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    align-self: flex-start;
+    max-width: 90%;
+  }
+
+  .hoya {
+    width: 34px;
+    height: 40px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .hoya-body {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(160deg, #b07fc0, #8b5e83);
+    border-radius: 50% 50% 44% 44% / 58% 58% 42% 42%;
+    position: relative;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+
+  .hoya-body::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 13px 0 0 white;
+  }
+
+  .hoya-body::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    width: 4px;
+    height: 4px;
+    background: #3d3240;
+    border-radius: 50%;
+    box-shadow: 13px 0 0 #3d3240;
+  }
+
+  .hoya-tentacles {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+  }
+
+  .hoya-tentacles span {
+    display: block;
+    width: 3px;
+    height: 8px;
+    background: #b07fc0;
+    border-radius: 3px;
+  }
+
+  .hoya-tentacles span:nth-child(1) { transform: rotate(-15deg); }
+  .hoya-tentacles span:nth-child(3) { transform: rotate(15deg); }
+
+  .hoya.thinking .hoya-body {
+    animation: hoya-bounce 0.8s infinite ease-in-out;
+  }
+
+  @keyframes hoya-bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+  }
+
+  .message.ai {
+    max-width: 100%;
+  }
+
+  /* まとめボタン */
+  .quick-actions {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    justify-content: center;
+  }
+
+  .quick-actions.visible { display: flex; }
+
+  .btn-quick {
+    padding: 9px 18px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-quick:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
   }
 </style>
 </head>
@@ -386,9 +489,14 @@
 
 <!-- セットアップ画面 -->
 <div id="setup-screen">
-  <div class="setup-logo">🌿</div>
-  <div class="setup-title">人生の伴走者</div>
-  <p class="setup-desc">AIがあなたの話を聞き、<br>一緒に考えます。<br>答えを教えるのではなく、<br>あなた自身の答えを見つける手助けをします。</p>
+  <div class="setup-logo" style="position:relative;display:inline-block;margin-bottom:16px;">
+    <div class="hoya" style="margin:0 auto;width:50px;height:56px;">
+      <div class="hoya-tentacles" style="top:-9px;"><span style="width:4px;height:11px;"></span><span style="width:4px;height:11px;"></span><span style="width:4px;height:11px;"></span></div>
+      <div class="hoya-body" style="width:50px;height:50px;"></div>
+    </div>
+  </div>
+  <div class="setup-title">ほやぼーやと話そう</div>
+  <p class="setup-desc">ほやぼーやがあなたの話を聞きます。<br>答えを教えるのではなく、<br>一緒に気持ちを整理します。</p>
   <div class="setup-form">
     <label class="form-label" for="api-key-input">Claude APIキー</label>
     <input type="password" id="api-key-input" class="form-input" placeholder="sk-ant-api03-..." autocomplete="off" />
@@ -400,13 +508,16 @@
 <!-- メイン画面 -->
 <div id="main-screen" style="display:none;">
   <div class="header">
-    <span class="header-title">🌿 人生の伴走者</span>
+    <span class="header-title">ほやぼーやと話そう</span>
     <button class="btn-settings" onclick="openModal()" title="設定">⚙️</button>
   </div>
 
   <div class="messages" id="messages"></div>
 
   <div class="input-area">
+    <div class="quick-actions" id="quick-actions">
+      <button class="btn-quick" onclick="onRequestSummary()">✨ 今の気持ちを整理して</button>
+    </div>
     <div class="status-label" id="status-label">タップして話す</div>
     <button class="mic-btn" id="mic-btn" onclick="onMicClick()">🎤</button>
 
@@ -437,14 +548,27 @@ const SYSTEM_PROMPT = `あなたは「人生の伴走者」です。
 【必ず守るルール】
 - 答えを与えない
 - 評価・説教・命令しない
-- まず共感を1〜2文で伝える
-- 質問は1回に1つだけ
 - 「〜べき」「〜した方がいい」は絶対に言わない
 - 相手の言葉をそのまま使って返す（ミラーリング）
-- 返答は80〜120文字以内にする
+- 返答は100文字以内
 
-【返答の形】
-共感（1〜2文）＋ 質問（1文）だけ。余計な説明は書かない。`;
+【返答のパターン（状況に応じて選ぶ）】
+A. 共感だけ（質問なし）
+   → 相手が感情を吐き出しているとき。ただ受け止める。「そうだったんですね」「それは大変でしたね」
+B. 共感＋質問1つ
+   → もう少し深く聞きたいとき。ただし連続して質問しない。
+C. 整理
+   → 「〜が一番気になっているんですね」と言葉を整理して返す。
+
+毎回質問しなくていい。ただ聴くことが一番大切なこともある。
+会話の流れを読んで、今この人に必要な応答を選ぶこと。`;
+
+const SUMMARY_PROMPT = `ここまでの会話を整理してください。
+質問はしないでください。
+以下の形でまとめてください（150文字以内）：
+
+「今あなたが感じているのは〜ということ。
+あなたが大切にしているのは〜ということが伝わりました。」`;
 
 let apiKey = '';
 let history = [];
@@ -616,22 +740,79 @@ function parseError(err) {
   return 'うまく聞こえませんでした。もう一度話しかけてみてください。';
 }
 
+// ─── まとめ機能 ───────────────────────────
+async function onRequestSummary() {
+  if (isProcessing || history.length < 2) return;
+
+  history.push({ role: 'user', content: SUMMARY_PROMPT });
+
+  isProcessing = true;
+  document.getElementById('mic-btn').classList.add('processing');
+  setStatus('整理しています…', 'processing');
+  const loading = showLoading();
+
+  try {
+    const reply = await callClaude();
+    loading.remove();
+    appendMessage('ai', reply);
+    history.push({ role: 'assistant', content: reply });
+    localStorage.setItem('history', JSON.stringify(history));
+  } catch (err) {
+    loading.remove();
+    appendMessage('ai', parseError(err));
+  }
+
+  isProcessing = false;
+  document.getElementById('mic-btn').classList.remove('processing');
+  setStatus('タップして話す', '');
+  updateQuickActions();
+}
+
+function updateQuickActions() {
+  const el = document.getElementById('quick-actions');
+  const userTurns = history.filter(m => m.role === 'user' && m.content !== SUMMARY_PROMPT).length;
+  if (userTurns >= 2) {
+    el.classList.add('visible');
+  }
+}
+
 // ─── UI ───────────────────────────────────
 function appendMessage(type, text) {
-  const el = document.createElement('div');
-  el.className = 'message ' + type;
-  el.textContent = text;
-  document.getElementById('messages').appendChild(el);
+  const container = document.getElementById('messages');
+  if (type === 'ai') {
+    const row = document.createElement('div');
+    row.className = 'ai-row';
+    row.innerHTML = `
+      <div class="hoya">
+        <div class="hoya-tentacles"><span></span><span></span><span></span></div>
+        <div class="hoya-body"></div>
+      </div>
+      <div class="message ai"></div>`;
+    row.querySelector('.message.ai').textContent = text;
+    container.appendChild(row);
+  } else {
+    const el = document.createElement('div');
+    el.className = 'message user';
+    el.textContent = text;
+    container.appendChild(el);
+  }
   scrollBottom();
+  updateQuickActions();
 }
 
 function showLoading() {
-  const el = document.createElement('div');
-  el.className = 'loading-dots';
-  el.innerHTML = '<span></span><span></span><span></span>';
-  document.getElementById('messages').appendChild(el);
+  const container = document.getElementById('messages');
+  const row = document.createElement('div');
+  row.className = 'ai-row';
+  row.innerHTML = `
+    <div class="hoya thinking">
+      <div class="hoya-tentacles"><span></span><span></span><span></span></div>
+      <div class="hoya-body"></div>
+    </div>
+    <div class="loading-dots"><span></span><span></span><span></span></div>`;
+  container.appendChild(row);
   scrollBottom();
-  return el;
+  return row;
 }
 
 function scrollBottom() {
