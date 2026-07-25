@@ -153,55 +153,84 @@
 
   .btn-settings:hover { opacity: 1; }
 
-  /* メッセージエリア */
-  .messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 16px;
+  /* ─── キャラクターエリア ─── */
+  .character-area {
+    background: linear-gradient(180deg, #d8f2fc 0%, #eef8fd 100%);
+    padding: 20px 20px 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
   }
 
-  .message {
-    max-width: 82%;
-    padding: 12px 16px;
+  .hoya-large {
+    width: 110px;
+    height: 118px;
+    filter: drop-shadow(0 4px 12px rgba(92,200,232,0.4));
+  }
+
+  .hoya-large svg {
+    width: 100%;
+    height: 100%;
+    animation: hoya-float 3s ease-in-out infinite;
+  }
+
+  .hoya-large.thinking svg {
+    animation: hoya-bounce 0.7s ease-in-out infinite;
+  }
+
+  @keyframes hoya-float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-9px); }
+  }
+
+  .speech-bubble {
+    position: relative;
+    background: white;
+    border: 1.5px solid var(--border);
     border-radius: 18px;
+    padding: 14px 16px;
     font-size: 15px;
     line-height: 1.7;
+    max-height: 120px;
+    overflow-y: auto;
+    width: calc(100% - 0px);
+    max-width: 360px;
+    box-shadow: 0 3px 14px var(--shadow);
     white-space: pre-wrap;
     word-break: break-word;
+    margin-bottom: 4px;
   }
 
-  .message.ai {
-    align-self: flex-start;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-bottom-left-radius: 4px;
-    box-shadow: 0 2px 8px var(--shadow);
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 46px;
+    border: 6px solid transparent;
+    border-bottom-color: var(--border);
   }
 
-  .message.user {
-    align-self: flex-end;
-    background: var(--primary-light);
-    border-bottom-right-radius: 4px;
-    color: var(--primary-dark);
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 47.5px;
+    border: 4.5px solid transparent;
+    border-bottom-color: white;
   }
 
-  .loading-dots {
-    align-self: flex-start;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    border-bottom-left-radius: 4px;
-    padding: 14px 18px;
+  .speech-dots {
     display: flex;
     gap: 5px;
     align-items: center;
-    box-shadow: 0 2px 8px var(--shadow);
+    padding: 4px 0;
   }
 
-  .loading-dots span {
+  .speech-dots.hidden { display: none; }
+
+  .speech-dots span {
     width: 7px;
     height: 7px;
     background: var(--text-muted);
@@ -209,12 +238,54 @@
     animation: bounce 1.2s infinite ease-in-out;
   }
 
-  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  .speech-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .speech-dots span:nth-child(3) { animation-delay: 0.4s; }
 
   @keyframes bounce {
     0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
-    40% { transform: translateY(-6px); opacity: 1; }
+    40%           { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ─── 会話履歴（コンパクト） ─── */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .history-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 4px 0 2px;
+  }
+
+  .message {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .message.ai {
+    align-self: flex-start;
+    background: #eef8fd;
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    color: var(--text-muted);
+  }
+
+  .message.user {
+    align-self: flex-end;
+    background: var(--primary-light);
+    border-bottom-right-radius: 4px;
+    color: var(--primary-dark);
   }
 
   /* 入力エリア */
@@ -373,37 +444,9 @@
   .modal-btn.secondary { background: var(--bg); color: var(--text); }
   .modal-btn.cancel { background: none; color: var(--text-muted); }
 
-  /* ほやぼーやアバター */
-  .ai-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    align-self: flex-start;
-    max-width: 90%;
-  }
-
-  .hoya {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-  }
-
-  .hoya svg {
-    width: 44px;
-    height: 44px;
-  }
-
-  .hoya.thinking svg {
-    animation: hoya-bounce 0.8s infinite ease-in-out;
-  }
-
   @keyframes hoya-bounce {
     0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-5px); }
-  }
-
-  .message.ai {
-    max-width: 100%;
+    50%       { transform: translateY(-6px); }
   }
 
   /* まとめボタン */
@@ -476,7 +519,17 @@
     <button class="btn-settings" onclick="openModal()" title="設定">⚙️</button>
   </div>
 
-  <div class="messages" id="messages"></div>
+  <div class="character-area">
+    <div class="hoya-large" id="hoya-large"></div>
+    <div class="speech-bubble" id="speech-bubble">
+      <div id="speech-text"></div>
+      <div class="speech-dots hidden" id="speech-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="history-label">会話の記録</div>
+  </div>
 
   <div class="input-area">
     <div class="quick-actions" id="quick-actions">
@@ -590,12 +643,18 @@ function showMain() {
   document.getElementById('setup-screen').style.display = 'none';
   document.getElementById('main-screen').style.display = 'flex';
 
+  document.getElementById('hoya-large').innerHTML = HOYA_SVG;
+
   history = JSON.parse(localStorage.getItem('history') || '[]');
 
+  const greeting = 'こんにちは。\n今日はどんなことが気になっていますか？\nゆっくり話してください。';
+
   if (history.length === 0) {
-    appendMessage('ai', 'こんにちは。\n今日はどんなことが気になっていますか？\nゆっくり話してください。');
+    updateSpeechBubble(greeting);
   } else {
-    history.forEach(m => appendMessage(m.role === 'user' ? 'user' : 'ai', m.content));
+    history.forEach(m => addToHistory(m.role === 'user' ? 'user' : 'ai', m.content));
+    const lastAI = [...history].reverse().find(m => m.role === 'assistant');
+    updateSpeechBubble(lastAI ? lastAI.content : greeting);
   }
 
   initSpeech();
@@ -761,40 +820,40 @@ function updateQuickActions() {
 }
 
 // ─── UI ───────────────────────────────────
-function appendMessage(type, text) {
+function updateSpeechBubble(text) {
+  document.getElementById('speech-text').textContent = text;
+  document.getElementById('speech-dots').classList.add('hidden');
+  const bubble = document.getElementById('speech-bubble');
+  bubble.scrollTop = 0;
+}
+
+function addToHistory(type, text) {
   const container = document.getElementById('messages');
-  if (type === 'ai') {
-    const row = document.createElement('div');
-    row.className = 'ai-row';
-    row.innerHTML = `
-      <div class="hoya">
-        ${HOYA_SVG}
-      </div>
-      <div class="message ai"></div>`;
-    row.querySelector('.message.ai').textContent = text;
-    container.appendChild(row);
-  } else {
-    const el = document.createElement('div');
-    el.className = 'message user';
-    el.textContent = text;
-    container.appendChild(el);
-  }
+  const el = document.createElement('div');
+  el.className = 'message ' + type;
+  el.textContent = text;
+  container.appendChild(el);
   scrollBottom();
+}
+
+function appendMessage(type, text) {
+  if (type === 'ai') {
+    updateSpeechBubble(text);
+  }
+  addToHistory(type, text);
   updateQuickActions();
 }
 
 function showLoading() {
-  const container = document.getElementById('messages');
-  const row = document.createElement('div');
-  row.className = 'ai-row';
-  row.innerHTML = `
-    <div class="hoya thinking">
-      <img src="https://drive.google.com/uc?export=view&id=1tDZ9_ANCb551m8mLtRT2W1fWUTVV2jEF" alt="ほやぼーや">
-    </div>
-    <div class="loading-dots"><span></span><span></span><span></span></div>`;
-  container.appendChild(row);
-  scrollBottom();
-  return row;
+  document.getElementById('hoya-large').classList.add('thinking');
+  document.getElementById('speech-text').textContent = '';
+  document.getElementById('speech-dots').classList.remove('hidden');
+  return {
+    remove() {
+      document.getElementById('hoya-large').classList.remove('thinking');
+      document.getElementById('speech-dots').classList.add('hidden');
+    }
+  };
 }
 
 function scrollBottom() {
@@ -817,8 +876,8 @@ function onClearHistory() {
   if (!confirm('会話履歴をすべて削除しますか？')) return;
   history = [];
   localStorage.removeItem('history');
-  document.getElementById('messages').innerHTML = '';
-  appendMessage('ai', 'こんにちは。\n今日はどんなことが気になっていますか？\nゆっくり話してください。');
+  document.getElementById('messages').innerHTML = '<div class="history-label">会話の記録</div>';
+  updateSpeechBubble('こんにちは。\n今日はどんなことが気になっていますか？\nゆっくり話してください。');
   closeModal();
 }
 
