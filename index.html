@@ -383,72 +383,24 @@
   }
 
   .hoya {
-    width: 34px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
-    position: relative;
   }
 
-  .hoya-body {
-    width: 34px;
-    height: 34px;
-    background: linear-gradient(160deg, #b07fc0, #8b5e83);
-    border-radius: 50% 50% 44% 44% / 58% 58% 42% 42%;
-    position: relative;
-    box-shadow: 0 2px 8px var(--shadow);
+  .hoya img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
   }
 
-  .hoya-body::before {
-    content: '';
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    width: 7px;
-    height: 7px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 13px 0 0 white;
-  }
-
-  .hoya-body::after {
-    content: '';
-    position: absolute;
-    top: 9px;
-    left: 9px;
-    width: 4px;
-    height: 4px;
-    background: #3d3240;
-    border-radius: 50%;
-    box-shadow: 13px 0 0 #3d3240;
-  }
-
-  .hoya-tentacles {
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 4px;
-  }
-
-  .hoya-tentacles span {
-    display: block;
-    width: 3px;
-    height: 8px;
-    background: #b07fc0;
-    border-radius: 3px;
-  }
-
-  .hoya-tentacles span:nth-child(1) { transform: rotate(-15deg); }
-  .hoya-tentacles span:nth-child(3) { transform: rotate(15deg); }
-
-  .hoya.thinking .hoya-body {
+  .hoya.thinking img {
     animation: hoya-bounce 0.8s infinite ease-in-out;
   }
 
   @keyframes hoya-bounce {
     0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-4px); }
+    50%       { transform: translateY(-5px); }
   }
 
   .message.ai {
@@ -489,12 +441,7 @@
 
 <!-- セットアップ画面 -->
 <div id="setup-screen">
-  <div class="setup-logo" style="position:relative;display:inline-block;margin-bottom:16px;">
-    <div class="hoya" style="margin:0 auto;width:50px;height:56px;">
-      <div class="hoya-tentacles" style="top:-9px;"><span style="width:4px;height:11px;"></span><span style="width:4px;height:11px;"></span><span style="width:4px;height:11px;"></span></div>
-      <div class="hoya-body" style="width:50px;height:50px;"></div>
-    </div>
-  </div>
+  <img src="https://drive.google.com/uc?export=view&id=1tDZ9_ANCb551m8mLtRT2W1fWUTVV2jEF" alt="ほやぼーや" style="width:90px;height:90px;object-fit:contain;margin-bottom:16px;" />
   <div class="setup-title">ほやぼーやと話そう</div>
   <p class="setup-desc">ほやぼーやがあなたの話を聞きます。<br>答えを教えるのではなく、<br>一緒に気持ちを整理します。</p>
   <div class="setup-form">
@@ -784,8 +731,7 @@ function appendMessage(type, text) {
     row.className = 'ai-row';
     row.innerHTML = `
       <div class="hoya">
-        <div class="hoya-tentacles"><span></span><span></span><span></span></div>
-        <div class="hoya-body"></div>
+        <img src="https://drive.google.com/uc?export=view&id=1tDZ9_ANCb551m8mLtRT2W1fWUTVV2jEF" alt="ほやぼーや">
       </div>
       <div class="message ai"></div>`;
     row.querySelector('.message.ai').textContent = text;
@@ -806,8 +752,7 @@ function showLoading() {
   row.className = 'ai-row';
   row.innerHTML = `
     <div class="hoya thinking">
-      <div class="hoya-tentacles"><span></span><span></span><span></span></div>
-      <div class="hoya-body"></div>
+      <img src="https://drive.google.com/uc?export=view&id=1tDZ9_ANCb551m8mLtRT2W1fWUTVV2jEF" alt="ほやぼーや">
     </div>
     <div class="loading-dots"><span></span><span></span><span></span></div>`;
   container.appendChild(row);
