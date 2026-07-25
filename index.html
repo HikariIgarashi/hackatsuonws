@@ -477,6 +477,223 @@
     color: white;
     border-color: var(--primary);
   }
+
+  /* ─── キャリア診断 ─── */
+  .btn-diag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-diag:hover { background: var(--primary); color: white; }
+
+  #diagnosis-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 200;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+  #diagnosis-screen.open { transform: translateX(0); }
+
+  .diag-header {
+    padding: 14px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .diag-header-title { font-size: 15px; font-weight: 700; color: var(--primary); }
+  .btn-diag-back {
+    font-size: 14px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .diag-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* イントロ */
+  .diag-intro-icon { font-size: 56px; margin-bottom: 20px; }
+  .diag-intro-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .diag-intro-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .btn-diag-start {
+    padding: 15px 40px;
+    background: #5cc8e8;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-diag-start:hover { background: #3ab0d0; }
+
+  /* 進捗ドット */
+  .diag-progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .diag-progress span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .diag-progress span.done { background: #5cc8e8; }
+  .diag-progress span.current { background: var(--primary); }
+
+  /* 質問 */
+  .diag-q-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .diag-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .diag-option {
+    padding: 16px 18px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    font-size: 15px;
+    cursor: pointer;
+    background: white;
+    color: var(--text);
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.5;
+  }
+  .diag-option:hover { border-color: #5cc8e8; background: #e8f8fd; }
+  .diag-option.selected { border-color: #5cc8e8; background: #d0f0fa; }
+
+  /* 結果 */
+  .diag-result-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 380px;
+    gap: 16px;
+  }
+  .diag-result-icon { font-size: 64px; }
+  .diag-result-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+  }
+  .diag-result-tagline {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .diag-result-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    text-align: center;
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    width: 100%;
+  }
+  .diag-strengths {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .diag-strength-tag {
+    padding: 6px 14px;
+    background: #e8f8fd;
+    color: #2a6a8a;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #b0e0f0;
+  }
+  .diag-sakura-msg {
+    background: var(--primary-light);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--primary-dark);
+    width: 100%;
+  }
+  .diag-sakura-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .btn-diag-chat {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .btn-diag-chat:hover { background: var(--primary-dark); }
+  .btn-diag-retry {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    color: var(--text-muted);
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -516,7 +733,10 @@
 <div id="main-screen" style="display:none;">
   <div class="header">
     <span class="header-title">ほやぼーやと話そう</span>
-    <button class="btn-settings" onclick="openModal()" title="設定">⚙️</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn-diag" onclick="openDiagnosis()">診断する</button>
+      <button class="btn-settings" onclick="openModal()" title="設定">⚙️</button>
+    </div>
   </div>
 
   <div class="character-area">
@@ -749,7 +969,7 @@ async function callClaude() {
     body: JSON.stringify({
       model: 'claude-sonnet-5',
       max_tokens: 300,
-      system: SYSTEM_PROMPT,
+      system: buildSystemPrompt(),
       messages: history.slice(-20)
     })
   });
@@ -877,6 +1097,232 @@ function onChangeApiKey() {
   localStorage.removeItem('apiKey');
   location.reload();
 }
+function buildSystemPrompt() {
+  const type = localStorage.getItem('archetype');
+  if (!type || !ARCHETYPES[type]) return SYSTEM_PROMPT;
+  const a = ARCHETYPES[type];
+  return SYSTEM_PROMPT + `\n\n相手について：キャリア診断の結果、「${a.name}（${a.tagline}）」であることがわかっています。強みは${a.strengths.join('・')}。ただし診断結果を直接押しつけず、会話の流れの中で自然に活かしてください。`;
+}
+
+// ─── キャリア診断 ────────────────────────
+const ARCHETYPES = {
+  灯台: {
+    icon: '🏮',
+    name: '灯台タイプ',
+    tagline: '人を照らし、導く存在',
+    desc: '人の話をじっくり聴いて、相手の可能性を信じて寄り添うことが自然とできます。あなたがいるだけで、周りの人は安心します。',
+    strengths: ['共感力', '傾聴力', '信頼関係の構築'],
+    sakura: 'あなたには、人の心を安心させる温かさがあるんだね。その力、もっと信じていいと思う。'
+  },
+  波: {
+    icon: '🌊',
+    name: '波タイプ',
+    tagline: '変化を起こし、新しい流れを作る存在',
+    desc: '現状に満足せず、新しいことへの挑戦を楽しめます。じっとしていられない、そのエネルギーが周りを動かします。',
+    strengths: ['行動力', '発想力', 'チャレンジ精神'],
+    sakura: 'じっとしていられないんだよね。その感覚、大事にしてほしいな。変化を起こせる人って、そんなに多くないから。'
+  },
+  森: {
+    icon: '🌲',
+    name: '森タイプ',
+    tagline: '深く根を張り、着実に育てる存在',
+    desc: '一つのことを深く極めることに喜びを感じます。あなたの丁寧さと継続力が、じわじわと確かな力になっています。',
+    strengths: ['専門性', '継続力', '丁寧さ'],
+    sakura: '焦らず、着実に積み上げてきたんだね。その深さは、あなただけのものだよ。'
+  },
+  橋: {
+    icon: '🌉',
+    name: '橋タイプ',
+    tagline: '人と人をつなぎ、場を作る存在',
+    desc: '異なる人や場所をつなぐことが自然とできます。あなたがいると、バラバラだったものがひとつになっていきます。',
+    strengths: ['調整力', 'コミュニケーション力', '場づくり'],
+    sakura: 'あなたがいると、なんか場がまとまるよね。それって、すごく大切な才能だよ。'
+  },
+  星: {
+    icon: '⭐',
+    name: '星タイプ',
+    tagline: '独自のセンスで世界を彩る存在',
+    desc: '自分らしい感性で物事を表現することが得意です。あなたの独自の視点が、まわりの景色を豊かにしています。',
+    strengths: ['感性', '独自性', '表現力'],
+    sakura: 'あなたの見方って、他の人とちょっと違うんだよね。そのセンス、もっと発揮していいと思う。'
+  },
+  大地: {
+    icon: '🌱',
+    name: '大地タイプ',
+    tagline: 'みんなを支え、安定させる存在',
+    desc: '縁の下の力持ちとして、周りをしっかり支えることができます。あなたがいるから、チームや家族が安心して動けます。',
+    strengths: ['安定感', '責任感', '計画力'],
+    sakura: '気づいたら、いつも誰かを支えていたんじゃないかな。その力って、実はすごく大きいんだよ。'
+  }
+};
+
+const QUESTIONS = [
+  {
+    text: '仕事をしていて、一番うれしい瞬間は？',
+    options: [
+      { text: '「ありがとう」と言ってもらえたとき', type: '灯台' },
+      { text: '新しいアイデアが形になったとき', type: '波' },
+      { text: 'ひとつのことを深く理解できたとき', type: '森' },
+      { text: '人と人がうまくつながれた瞬間', type: '橋' }
+    ]
+  },
+  {
+    text: '困っている人がそばにいたら、まず何をする？',
+    options: [
+      { text: '話を聞いて、そばにいてあげる', type: '灯台' },
+      { text: '一緒に解決策を考える', type: '波' },
+      { text: '必要な人や情報につなげる', type: '橋' },
+      { text: '静かに、でも確実にサポートする', type: '大地' }
+    ]
+  },
+  {
+    text: '10年後、どんな自分でいたい？',
+    options: [
+      { text: '「あの人に相談したい」と思われる存在', type: '灯台' },
+      { text: '何か新しいものを立ち上げていたい', type: '波' },
+      { text: '一つのことのプロフェッショナル', type: '森' },
+      { text: '自分らしい表現で何かを発信している', type: '星' }
+    ]
+  },
+  {
+    text: '仕事でしんどいのはどんなとき？',
+    options: [
+      { text: '誰かが困っているのに助けられないとき', type: '灯台' },
+      { text: '変化がなく、同じことの繰り返し', type: '波' },
+      { text: '関係者が多くて調整が大変なとき', type: '森' },
+      { text: '自分のこだわりを誰もわかってくれないとき', type: '星' }
+    ]
+  },
+  {
+    text: '自分の一番の強みだと思うのは？',
+    options: [
+      { text: '人の気持ちに寄り添える', type: '灯台' },
+      { text: '場の空気を和ませ、人をつなげる', type: '橋' },
+      { text: 'コツコツと積み上げられる', type: '大地' },
+      { text: '独自の感性・アイデアがある', type: '星' }
+    ]
+  }
+];
+
+let diagAnswers = [];
+let diagStep = 0;
+
+function openDiagnosis() {
+  diagAnswers = [];
+  diagStep = 0;
+  document.getElementById('diagnosis-screen').classList.add('open');
+  showDiagIntro();
+}
+
+function closeDiagnosis() {
+  document.getElementById('diagnosis-screen').classList.remove('open');
+}
+
+function showDiagIntro() {
+  document.getElementById('diag-intro').style.display = 'flex';
+  document.getElementById('diag-question-view').style.display = 'none';
+  document.getElementById('diag-result-view').style.display = 'none';
+}
+
+function startDiag() {
+  diagAnswers = [];
+  diagStep = 0;
+  showDiagQuestion(0);
+}
+
+function showDiagQuestion(index) {
+  document.getElementById('diag-intro').style.display = 'none';
+  document.getElementById('diag-question-view').style.display = 'flex';
+  document.getElementById('diag-result-view').style.display = 'none';
+
+  const q = QUESTIONS[index];
+  document.getElementById('diag-q-text').textContent = q.text;
+
+  const opts = document.getElementById('diag-options');
+  opts.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'diag-option';
+    btn.textContent = opt.text;
+    btn.onclick = () => selectDiagAnswer(opt.type, btn);
+    opts.appendChild(btn);
+  });
+
+  const dots = document.querySelectorAll('.diag-progress span');
+  dots.forEach((d, i) => {
+    d.className = i < index ? 'done' : i === index ? 'current' : '';
+  });
+}
+
+function selectDiagAnswer(type, btn) {
+  document.querySelectorAll('.diag-option').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  diagAnswers.push(type);
+
+  setTimeout(() => {
+    if (diagAnswers.length < QUESTIONS.length) {
+      showDiagQuestion(diagAnswers.length);
+    } else {
+      showDiagResult();
+    }
+  }, 300);
+}
+
+function showDiagResult() {
+  const counts = {};
+  diagAnswers.forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+  const topType = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+  const a = ARCHETYPES[topType];
+
+  localStorage.setItem('archetype', topType);
+
+  document.getElementById('diag-intro').style.display = 'none';
+  document.getElementById('diag-question-view').style.display = 'none';
+  const resultView = document.getElementById('diag-result-view');
+  resultView.style.display = 'flex';
+
+  resultView.innerHTML = `
+    <div class="diag-result-wrap">
+      <div style="font-size:11px;color:var(--text-muted);letter-spacing:0.1em;">あなたのキャリアタイプ</div>
+      <div class="diag-result-icon">${a.icon}</div>
+      <div class="diag-result-name">${a.name}</div>
+      <div class="diag-result-tagline">${a.tagline}</div>
+      <div class="diag-result-desc">${a.desc}</div>
+      <div class="diag-strengths">${a.strengths.map(s => `<span class="diag-strength-tag">${s}</span>`).join('')}</div>
+      <div style="width:100%;">
+        <div class="diag-sakura-label">さくらより</div>
+        <div class="diag-sakura-msg">${a.sakura}</div>
+      </div>
+      <button class="btn-diag-chat" onclick="closeDiagnosis()">さくらに話す</button>
+      <button class="btn-diag-retry" onclick="startDiag()">もう一度診断する</button>
+    </div>`;
+}
 </script>
+
+<!-- キャリア診断画面 -->
+<div id="diagnosis-screen">
+  <div class="diag-header">
+    <button class="btn-diag-back" onclick="closeDiagnosis()">← 戻る</button>
+    <span class="diag-header-title">キャリアタイプ診断</span>
+    <div style="width:48px;"></div>
+  </div>
+
+  <div id="diag-intro" class="diag-body">
+    <div class="diag-intro-icon">🌊</div>
+    <div class="diag-intro-title">あなたのキャリアタイプを見つけよう</div>
+    <p class="diag-intro-desc">5つの質問に答えるだけ。<br>正解はないよ。直感で選んでね。</p>
+    <button class="btn-diag-start" onclick="startDiag()">はじめる</button>
+  </div>
+
+  <div id="diag-question-view" class="diag-body" style="display:none;">
+    <div class="diag-progress">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="diag-q-text" id="diag-q-text"></p>
+    <div class="diag-options" id="diag-options"></div>
+  </div>
+
+  <div id="diag-result-view" class="diag-body" style="display:none;"></div>
+</div>
 </body>
 </html>
